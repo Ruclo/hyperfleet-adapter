@@ -406,8 +406,8 @@ func runServe(flags *pflag.FlagSet) error {
 	slog.InfoContext(ctx, "adapter configuration loaded successfully", "name", config.Adapter.Name)
 	if apiCfg := config.Clients.HyperfleetAPI; apiCfg.CAFile != "" &&
 		!strings.HasPrefix(strings.ToLower(apiCfg.BaseURL), "https://") {
-		slog.WarnContext(ctx, "ca_file is set but base_url is not https, the CA will not be used",
-			"ca_file", apiCfg.CAFile, "base_url", apiCfg.BaseURL)
+		slog.WarnContext(ctx, "ca_file is set but the HyperFleet API base_url is not https, the CA will not be used",
+			"ca_file", apiCfg.CAFile)
 	}
 	slog.InfoContext(ctx, "hyperfleet api client configured",
 		"timeout", config.Clients.HyperfleetAPI.Timeout.String(),
